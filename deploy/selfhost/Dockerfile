@@ -10,7 +10,7 @@ WORKDIR /app
 ENV EMULY_SELF_HOST=1
 RUN npm install -g pnpm@12.8.1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 # The prerendered pages open the database, so migrate before building.
 RUN pnpm db:migrate && pnpm build && rm -rf .next/cache
@@ -26,7 +26,7 @@ ENV EMULY_SELF_HOST=1 GH_CONFIG_DIR=/gh PORT=4321 HOST=0.0.0.0
 # dpkg's architecture name matches gh's deb naming (amd64, arm64) without BuildKit's
 # auto-provided TARGETARCH, which podman does not set. git is gh's deb dependency.
 ARG GH_VERSION=2.104.0
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git \
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git openssh-client \
   && curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_$(dpkg --print-architecture).deb" -o /tmp/gh.deb \
   && dpkg -i /tmp/gh.deb && rm /tmp/gh.deb \
   && apt-get purge -y curl && apt-get autoremove -y && rm -rf /var/lib/apt/lists/*

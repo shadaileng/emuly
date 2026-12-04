@@ -122,7 +122,7 @@ ph_end
 # scrolling frame gap grew from 168 ms to 231 ms, with longer gaps in three pairs.
 flags=(-no-window -no-boot-anim -gpu swiftshader -no-metrics
        -feature -Vulkan -camera-back none -camera-front none -port "$PORT"
-       -no-snapshot)
+       -no-snapshot -writable-system)
 # -no-snapshot skips the load AND stops the save on exit. The save is the 2.5 GB
 # ram.bin write that made every stop take ~20 s and every wake load it again.
 if [ "$MODE" = "resume" ]; then
